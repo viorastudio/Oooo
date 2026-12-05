@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر المراجعة التفاعلي | أ. منال المطيري</title>
+<style>
+:root{
+  --paper:#fdf8fa;
+  --ink:#3d2430;
+  --muted:#7d6470;
+  --accent:#b84b7a;
+  --accent-light:#f8e8ef;
+  --accent-border:#ecc8d8;
+  --line:#ebd9e1;
+  --surface:#fff;
+  --warm:#fcf1f5;
+  --progress-fill:#d16b97;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e08eb2;outline-offset:3px}
+a{color:inherit;text-decoration:none}
+
+/* الترويسة */
+header{background:#fff;border-bottom:1px solid var(--line)}
+.school-header{max-width:1140px;margin:auto;padding:20px 24px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;text-align:center}
+.school-lines{font-size:12px;line-height:1.9;text-align:right}
+.title-pill{font-size:28px;font-weight:bold;color:var(--accent)}
+.header-left-details{text-align:left}
+.header-left-details p{font-size:12px;margin:0}
+.header-left-details b{font-size:15px;color:var(--accent)}
+.compact-nav{max-width:1092px;margin:auto;padding:12px 24px;border-top:1px solid var(--line)}
+.head-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* الأزرار */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;line-height:1.7;transition:.15s}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--paper)}
+.btn.primary,.btn.green{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover:not(:disabled){background:#a03d68;border-color:#a03d68}
+.btn.pink{background:var(--warm);border-color:var(--accent-border);color:var(--accent);font-weight:bold}
+.btn.slim{padding:8px 14px;font-size:13px}
+.btn:disabled{opacity:.45}
+
+/* الرئيسية */
+main{max-width:1140px;margin:auto;padding:0 24px 40px}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:35px;padding:32px 0}
+.tag{display:inline-block;background:var(--accent-light);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:36px;line-height:1.5;margin:14px 0;font-weight:bold}
+h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:15px;color:var(--muted);max-width:620px;margin:0 0 20px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center}
+.course-card{width:230px;height:230px;border-radius:28px;background:var(--accent-light);border:1px solid var(--accent-border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;box-shadow:0 8px 20px rgba(184,75,122,.08)}
+.course-card b{font-size:24px;color:var(--accent)}
+.course-card>span:last-child{font-size:12px;color:var(--muted)}
+.course-symbol{font-size:50px}
+
+/* الإحصائيات */
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
+.metric{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.metric b{display:block;font-size:24px;line-height:1.4;color:var(--accent)}
+.small{font-size:12px;color:var(--muted)}
+.mini-icon{font-size:24px}
+
+.welcome-completion-row{display:flex;justify-content:space-between;align-items:center;margin:22px 0 16px;gap:12px;flex-wrap:wrap}
+.welcome-completion-row h2{font-size:24px;margin:0}
+.certificate-banner{padding:14px 18px;background:var(--accent-light);border:1px solid var(--accent-border);border-radius:12px;display:flex;align-items:center;gap:14px}
+.certificate-banner b{font-size:15px;color:var(--accent)}
+.certificate-banner p{margin:0;font-size:12px}
+
+#howSection{display:none;margin-bottom:24px}
+#howSection.open{display:block}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.how p{font-size:13px;color:var(--muted);margin:0}
+.icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent-light);color:var(--accent);font-weight:bold;font-size:18px;margin-bottom:10px}
+
+/* بطاقات الفصول */
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.chapter-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;display:flex;flex-direction:column;min-width:0;min-height:220px;transition:transform .15s,border-color .15s}
+.chapter-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.chapter-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chapter-num{display:grid;place-items:center;background:var(--accent-light);width:33px;height:33px;border-radius:50%;color:var(--accent);font-weight:bold;flex-shrink:0}
+.chapter-card h3{margin:16px 0 8px;line-height:1.5;font-size:16px}
+.chapter-card p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.progress{height:6px;background:#f2e4ea;border-radius:12px;overflow:hidden;margin:12px 0 18px}
+.progress>div{height:100%;background:var(--progress-fill);transition:width .2s}
+.chapter-play{margin-top:auto;align-self:flex-end;border-radius:50%;width:40px;height:40px;padding:0;background:var(--accent);border:0}
+.chapter-play:hover{background:#a03d68}
+.play-circle{display:grid;place-items:center;width:100%;height:100%}
+.play-triangle{display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;transform:translateX(1px)}
+
+.review-box{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px;background:var(--warm);border:1px solid var(--accent-border);border-radius:14px;margin:25px 0;flex-wrap:wrap}
+.review-box h3{margin:0 0 4px;font-size:18px;color:var(--accent)}
+.review-box p{font-size:13px;margin:0}
+
+/* المراحل */
+.back{border:0;background:none;font-size:14px;color:var(--muted);padding:16px 0 4px}
+.back:hover{color:var(--accent)}
+.page-title{margin:10px 0 20px}
+.page-title h1{font-size:28px;margin:0 0 6px}
+.page-title p{font-size:14px;color:var(--muted);margin:0}
+.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stage{padding:24px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.stage p{font-size:13px;color:var(--muted);margin:8px 0}
+.stage .btn{width:100%;margin-top:10px}
+.stage.pass{background:#fcf5f8;border-color:var(--accent-border)}
+.stage-no{font-size:12px;color:var(--muted)}
+.status{display:inline-block;border-radius:16px;padding:4px 11px;background:#fce8ee;font-size:12px;color:#9e315c;margin:6px 0}
+.status.pass{background:#e2f3e6;color:#27633b}
+.status.lock{background:#f0eaed;color:#786870}
+
+/* الاختبار */
+.quiz-shell{max-width:850px;margin:20px auto}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-label{font-size:14px;color:var(--muted);font-weight:bold}
+.quiz-card{margin-top:16px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qbadge{background:var(--accent-light);border:1px solid var(--accent-border);color:var(--accent);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:bold}
+.question{font-size:21px;font-weight:bold;line-height:1.8;white-space:pre-line;margin:20px 0 22px}
+.qimage{display:block;max-width:100%;max-height:280px;object-fit:contain;margin:0 auto 20px;border-radius:10px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{display:flex;align-items:center;gap:12px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;opacity:1!important}
+.letter{display:grid;place-items:center;min-width:30px;width:30px;height:30px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:13px;font-weight:bold}
+.option.chosen{border:2px solid var(--accent);background:var(--warm)}
+.option.correct{border:2px solid #5c9e70;background:#e8f5ec}
+.option.wrong{border:2px solid #c9657d;background:#fdebee}
+.question-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.question-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.dot{width:33px;height:33px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}
+.dot.correct{background:#dff2e4;border-color:#6ca87d}
+.dot.wrong{background:#fadce3;border-color:#c9657d}
+.dot.current{outline:2px solid var(--accent);outline-offset:2px}
+.feedback,.notice{padding:12px 16px;border-radius:10px;margin-top:16px;font-size:14px}
+.feedback.good{background:#e8f5ec;color:#255c38}
+.feedback.bad{background:#fdebee;color:#992b46}
+.notice{background:var(--warm);color:var(--accent);border:1px solid var(--accent-border)}
+
+/* شاشة النتيجة */
+.result-card{max-width:680px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;text-align:center}
+.ring{width:130px;height:130px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct,0%),#f2e4ea 0);position:relative}
+.ring::before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+.ring span{position:relative;font-size:26px;font-weight:bold;color:var(--accent)}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{padding:5px 12px;border-radius:20px;font-size:12px;background:var(--accent-light);color:var(--ink)}
+.pill.good{background:#e8f5ec;color:#255c38}
+.pill.bad{background:#fdebee;color:#992b46}
+
+/* النوافذ المنبثقة والشهادة */
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:480px;width:92%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(61,36,48,.45)}
+.field{margin-bottom:14px;text-align:right}
+.field label{display:block;font-size:13px;margin-bottom:4px;color:var(--muted)}
+.field input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
+.cert-box{border:4px double var(--accent);padding:26px;border-radius:12px;text-align:center;background:#fffbfc}
+.cert-box h2{color:var(--accent);margin:8px 0}
+
+@media(max-width:960px){
+  .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .school-header,.hero,.metric-row,.how,.chapters,.stage-grid,.options{grid-template-columns:1fr}
+  .school-lines,.header-left-details{text-align:center}
+}
+@media print{
+  body *{visibility:hidden}
+  #certDialog, #certDialog *{visibility:visible}
+  #certDialog{position:fixed;inset:0;margin:auto;border:none;box-shadow:none}
+  #certDialog button{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school-header">
+    <div class="school-lines">
+      <div>المملكة العربية السعودية</div>
+      <div>وزارة التعليم</div>
+      <div>مختبر المراجعة التفاعلي</div>
+    </div>
+    <div class="title-pill">مختبر المراجعة</div>
+    <div class="header-left-details">
+      <p>إعداد وتصميم المعلمة</p>
+      <b>أ. منال المطيري</b>
+    </div>
+  </div>
+  <nav class="compact-nav">
+    <div class="head-actions">
+      <button class="btn slim" onclick="view('homeView')">الرئيسية</button>
+      <button class="btn slim" onclick="openProfile()">بيانات الطالبة</button>
+      <button class="btn slim" onclick="toggleHow()">طريقة الاستخدام</button>
+      <button class="btn slim" onclick="resetProgress()">إعادة ضبط التقدم</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="homeView">
+    <div class="hero">
+      <div>
+        <span class="tag">منصة التدريب والمراجعة الذاتية</span>
+        <h1>تدرّبي بذكاء وأتقني <em>أحياء ١</em> خطوة بخطوة</h1>
+        <p>مراحل تفاعلية متدرجة تغطي جميع فصول مقرر الأحياء للصف الأول الثانوي (مسارات) وتمنحكِ تغذية راجعة فورية وشهادات اجتياز عند تحقيق ٨٠٪ فأكثر.</p>
+        <div class="hero-buttons">
+          <button class="btn primary" onclick="document.getElementById('chapterCards').scrollIntoView({behavior:'smooth'})">ابدئي المراجعة الآن ←</button>
+          <button class="btn" onclick="openProfile()">تعديل اسم الطالبة</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="course-card">
+          <span class="course-symbol">🧬</span>
+          <b>أحياء ١</b>
+          <span>الصف الأول الثانوي · مسارات</span>
+          <span>إشراف: أ. منال المطيري</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric"><span class="mini-icon">📚</span><div><b id="chapterCount">٠</b><span class="small">الفصول الدراسية</span></div></div>
+      <div class="metric"><span class="mini-icon">🎯</span><div><b id="stageCount">٠</b><span class="small">إجمالي المراحل</span></div></div>
+      <div class="metric"><span class="mini-icon">🏆</span><div><b id="passedCount">٠</b><span class="small">مراحل مجتازة</span></div></div>
+      <div class="metric"><span class="mini-icon">✨</span><div><b>٨٠٪</b><span class="small">نسبة الاجتياز</span></div></div>
+    </div>
+
+    <div id="howSection">
+      <div class="how">
+        <article><div class="icon">١</div><h3>اختاري الفصل</h3><p>ابدئي بالفصل المطلوب من فصول أحياء أول ثانوي وتعرفي على عدد الأسئلة والمراحل.</p></article>
+        <article><div class="icon">٢</div><h3>اجتازي المراحل</h3><p>حققي نسبة ٨٠٪ لفتح المرحلة التالية والحصول على شهادة الاجتياز باسمكِ.</p></article>
+        <article><div class="icon">٣</div><h3>راجعي أخطاءكِ</h3><p>تظهر لكِ الإجابة الصحيحة فورًا لتعزيز الفهم قبل الانتقال للسؤال التالي.</p></article>
+      </div>
+    </div>
+
+    <div class="welcome-completion-row">
+      <h2 id="welcomeName">أهلًا بكِ</h2>
+      <div id="completionCertificateBanner" class="certificate-banner" hidden>
+        <div>
+          <b>🎉 تهانينا! أتممتِ جميع فصول أحياء ١ بنجاح</b>
+          <p>يمكنكِ الآن استعراض شهادتكِ الشاملة وطباعتها</p>
+        </div>
+        <button class="btn primary slim" onclick="openCertificate(null)">عرض الشهادة</button>
+      </div>
+    </div>
+
+    <div id="chapterCards" class="chapters"></div>
+
+    <div class="review-box">
+      <div>
+        <h3>بنك المراجعة المفتوح (أحياء ١)</h3>
+        <p id="reviewDescription">أسئلة شاملة للمراجعة الحرة خارج التحدي والدرجة.</p>
+      </div>
+      <button class="btn pink" onclick="startReview()">بدء المراجعة الحرة ←</button>
+    </div>
+  </section>
+
+  <section id="stagesView" hidden>
+    <button class="back" onclick="view('homeView')">→ العودة إلى الفصول</button>
+    <div class="page-title">
+      <h1 id="chapterTitle">اسم الفصل</h1>
+      <p>اجتازي كل مرحلة بنسبة ٨٠٪ على الأقل لفتح المرحلة التي تليها.</p>
+    </div>
+    <div id="stageCards" class="stage-grid"></div>
+  </section>
+
+  <section id="quizView" hidden>
+    <div class="quiz-shell">
+      <div class="quiz-top">
+        <button class="back" onclick="exitQuiz()">→ الخروج من المرحلة</button>
+        <span id="quizLabel" class="quiz-label"></span>
+        <span id="quizStage" class="qbadge"></span>
+      </div>
+      <div class="progress"><div id="quizProgress"></div></div>
+      <div class="quiz-card">
+        <div class="qhead">
+          <span id="questionNumber" class="qbadge"></span>
+          <span id="answeredCount" class="small"></span>
+          <span id="sourceSlide" class="small"></span>
+        </div>
+        <div id="questionText" class="question"></div>
+        <img id="questionImage" class="qimage" alt="صورة توضيحية للسؤال" hidden>
+        <div id="options" class="options"></div>
+        <div style="margin-top:16px">
+          <button id="checkAnswer" class="btn primary" hidden>تحققي من الإجابة ✓</button>
+        </div>
+        <div id="quizFeedback" class="feedback" hidden></div>
+        <div id="quizNotice" class="notice" hidden></div>
+        <div class="question-nav">
+          <button id="previousQuestion" class="btn">→ السابق</button>
+          <button id="nextQuestion" class="btn primary">التالي ←</button>
+        </div>
+        <div id="questionDots" class="question-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultView" hidden>
+    <div class="result-card">
+      <div id="resultRing" class="ring"><span id="percent">٠٪</span></div>
+      <h2 id="resultTitle">أحسنتِ!</h2>
+      <p id="resultMessage" class="small"></p>
+      <div id="scorePills" class="pills"></div>
+      <div id="identityPills" class="pills"></div>
+      <div class="hero-buttons" style="justify-content:center;margin-top:20px">
+        <button class="btn primary" onclick="requestStart(currentStage)">إعادة المحاولة</button>
+        <button id="resultCertBtn" class="btn pink" onclick="openCertificate(currentStage)" hidden>عرض الشهادة 🎓</button>
+        <button class="btn" onclick="exitQuiz()">العودة للمراحل</button>
+        <button class="btn" onclick="view('homeView')">الرئيسية</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="profileDialog">
+  <h3 style="margin-top:0;color:var(--accent)">بيانات الطالبة</h3>
+  <p class="small">تظهر هذه البيانات في شهادات الاجتياز الخاصة بكِ.</p>
+  <div class="field"><label for="studentInput">اسم الطالبة</label><input id="studentInput" placeholder="مثال: سارة العتيبي"></div>
+  <div class="field"><label for="classInput">الشعبة / الفصل</label><input id="classInput" placeholder="مثال: أول ثانوي / ١"></div>
+  <div class="field"><label for="schoolInput">المدرسة</label><input id="schoolInput" placeholder="اسم المدرسة"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn" onclick="$('profileDialog').close()">إلغاء</button>
+    <button class="btn primary" onclick="saveProfile()">حفظ ومتابعة</button>
+  </div>
+</dialog>
+
+<dialog id="certDialog" style="max-width:560px">
+  <div class="cert-box">
+    <div class="small">المملكة العربية السعودية · وزارة التعليم</div>
+    <h2>شهادة إتقان واجتياز</h2>
+    <p>تشهد المعلمة <b>أ. منال المطيري</b> بأن الطالبة:</p>
+    <h3 id="certStudent" style="font-size:22px;color:var(--accent)"></h3>
+    <p id="certMeta" class="small"></p>
+    <p id="certDetail"></p>
+    <div style="margin-top:20px;font-size:13px;color:var(--muted)">مع تمنياتي لكِ بدوام التوفيق والتميز — المعلمة: منال المطيري</div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+    <button class="btn primary" onclick="window.print()">طباعة الشهادة</button>
+    <button class="btn" onclick="$('certDialog').close()">إغلاق</button>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   بنك الأسئلة (BANK) - جميع فصول مقرر أحياء ١ (أول ثانوي مسارات)
+   ========================================================= */
+const BANK = [
+  // الفصل الأول: دراسة الحياة
+  {id:101, chapter:"الفصل ١: دراسة الحياة", stage:0, q:"ما الوحدة الأساسية للتركيب والوظيفة في جميع المخلوقات الحية؟", options:["الخلية","النسيج","العضو","الجهاز"], answer:0, slide:12},
+  {id:102, chapter:"الفصل ١: دراسة الحياة", stage:0, q:"تنظيم الظروف الداخلية للفرد من أجل الحفاظ على حياته يُعرف بـ:", options:["الاتزان الداخلي","التكيف","الأيض","الاستجابة"], answer:0, slide:15},
+  {id:103, chapter:"الفصل ١: دراسة الحياة", stage:0, q:"تفسير قابل للاختبار لظاهرة طبيعية يُسمى:", options:["الفرضية","القانون العلمي","الملاحظة","الاستنتاج"], answer:0, slide:21},
+  {id:104, chapter:"الفصل ١: دراسة الحياة", stage:0, q:"أي مما يلي يمثل العامل الذي يريد الباحث اختباره في التجربة؟", options:["المتغير المستقل","المتغير التابع","المجموعة الضابطة","الثابت"], answer:0, slide:23},
+  {id:105, chapter:"الفصل ١: دراسة الحياة", stage:0, q:"اختاري جميع ما يُعد من خصائص المخلوقات الحية:", options:["النمو والتكاثر","الحاجة إلى الطاقة","المحافظة على الاتزان الداخلي","ثبات التركيب وعدم الاستجابة"], answer:[0,1,2], multi:true, slide:14},
+
+  // الفصل الثاني: تنظيم تنوع الحياة
+  {id:201, chapter:"الفصل ٢: تنظيم تنوع الحياة", stage:0, q:"من هو العالم الذي وضع نظام التسمية الثنائية لتصنيف المخلوقات الحية؟", options:["كارولوس لينيوس","أرسطو","داروين","مندل"], answer:0, slide:38},
+  {id:202, chapter:"الفصل ٢: تنظيم تنوع الحياة", stage:0, q:"تُكتب التسمية الثنائية للمخلوق الحي باللغة:", options:["اللاتينية","الإنجليزية","الفرنسية","اليونانية"], answer:0, slide:39},
+  {id:203, chapter:"الفصل ٢: تنظيم تنوع الحياة", stage:0, q:"أي المستويات التصنيفية التالية يضم أكبر عدد من المخلوقات الحية؟", options:["فوق المملكة","المملكة","الشعبة","الطائفة"], answer:0, slide:41},
+  {id:204, chapter:"الفصل ٢: تنظيم تنوع الحياة", stage:0, q:"مجموعة من المخلوقات الحية المتشابهة في الشكل والتركيب وقادرة على التزاوج فيما بينها:", options:["النوع","الجنس","الفصيلة","الرتبة"], answer:0, slide:40},
+  {id:205, chapter:"الفصل ٢: تنظيم تنوع الحياة", stage:0, q:"تُصنف البدائيات المحبة للحرارة والحموضة ضمن فوق مملكة:", options:["البدائيات","البكتيريا","حقيقية النوى","الفطريات"], answer:0, slide:47},
+
+  // الفصل الثالث: البكتيريا والفيروسات
+  {id:301, chapter:"الفصل ٣: البكتيريا والفيروسات", stage:0, q:"يحتوي الجدار الخلوي للبكتيريا الحقيقية على مادة:", options:["الببتيدوجلايكان","السليلوز","الكايتين","اللجنين"], answer:0, slide:62},
+  {id:302, chapter:"الفصل ٣: البكتيريا والفيروسات", stage:0, q:"تتكاثر معظم أنواع البكتيريا لاجنسيًا عن طريق:", options:["الانقسام الثنائي","التبرعم","التجدد","الأبواغ"], answer:0, slide:65},
+  {id:303, chapter:"الفصل ٣: البكتيريا والفيروسات", stage:0, q:"شريط غير حي من مادة وراثية يقع ضمن غلاف من البروتين يُسمى:", options:["الفيروس","البكتيريا","البوغ الداخلي","البلازميد"], answer:0, slide:70},
+  {id:304, chapter:"الفصل ٣: البكتيريا والفيروسات", stage:0, q:"الدقيقة البروتينية المعدية التي تسبب اعتلال الدماغ الإسفنجي تُعرف بـ:", options:["البريون","الفيروس الارتجاعي","المحفظة","العاثية"], answer:0, slide:75},
+  {id:305, chapter:"الفصل ٣: البكتيريا والفيروسات", stage:0, q:"من الأمثلة على الفيروسات الارتجاعية التي تستخدم RNA لصنع DNA:", options:["فيروس نقص المناعة المكتسبة (HIV)","فيروس الإنفلونزا","فيروس الرشح","آكل البكتيريا"], answer:0, slide:74},
+
+  // الفصل الرابع: الطلائعيات
+  {id:401, chapter:"الفصل ٤: الطلائعيات", stage:0, q:"تُصنف الطلائعيات بناءً على طريقة حصولها على الغذاء إلى:", options:["شبيهة بالحيوانات، شبيهة بالنباتات، شبيهة بالفطريات","بدائية النوى وحقيقية النوى","ذاتية التغذية فقط","وحيدة الخلية فقط"], answer:0, slide:89},
+  {id:402, chapter:"الفصل ٤: الطلائعيات", stage:0, q:"العضية التي تساعد البراميسيوم على طرد الماء الزائد للمحافظة على الاتزان الداخلي هي:", options:["الفجوة المنقبضة","الأسواط","البقعة العينية","القشيرة"], answer:0, slide:94},
+  {id:403, chapter:"الفصل ٤: الطلائعيات", stage:0, q:"الطفيل المسبب لمرض الملاريا للإنسان هو:", options:["البلازموديوم","التريبانوسوما","الأميبا","اليوجلينا"], answer:0, slide:96},
+  {id:404, chapter:"الفصل ٤: الطلائعيات", stage:0, q:"طحالب وحيدة الخلية تخزن طعامها على شكل زيوت وتتكون جدرانها من السيليكا:", options:["الدياتومات","اليوجلينات","الطحالب الحمراء","الطحالب البنية"], answer:0, slide:100},
+  {id:405, chapter:"الفصل ٤: الطلائعيات", stage:0, q:"تسبب الطحالب الذهبية والطحالب النارية ظاهرة بحرية خطيرة تُعرف بـ:", options:["المد الأحمر","التعاقب الأولي","الإثراء الغذائي","التلألؤ البيولوجي"], answer:0, slide:102},
+
+  // الفصل الخامس: الفطريات
+  {id:501, chapter:"الفصل ٥: الفطريات", stage:0, q:"تتكون الجدر الخلوية لمعظم الفطريات من مادة قوية مرنة تُسمى:", options:["الكايتين","السليلوز","الببتيدوجلايكان","الكولاجين"], answer:0, slide:122},
+  {id:502, chapter:"الفصل ٥: الفطريات", stage:0, q:"الخيوط الفطرية المتفرعة التي تشكل جسم الفطر تُسمى:", options:["الهيفات","الأبواغ","الحوامل البوغية","الممصات"], answer:0, slide:123},
+  {id:503, chapter:"الفصل ٥: الفطريات", stage:0, q:"تُعد الأشنات مؤشرًا حيويًا مهمًا على نقاء الهواء لأنها:", options:["حساسة جدًا للملوثات الجوية","تنتج الأكسجين بكميات ضخمة","تعيش في المياه العميقة فقط","تتغذى على البكتيريا الضارة"], answer:0, slide:135},
+  {id:504, chapter:"الفصل ٥: الفطريات", stage:0, q:"المخلوق الناتج عن علاقة تكافلية بين فطر وطحلب أخضر أو بكتيريا خضراء مزرقة:", options:["الأشنات","الفطريات الجذرية","عفن الخبز","الكمأة"], answer:0, slide:134},
+  {id:505, chapter:"الفصل ٥: الفطريات", stage:0, q:"سميت الفطريات الناقصة بهذا الاسم لعدم وجود مراحل:", options:["تكاثر جنسي في دورة حياتها","تكاثر لاجنسي في دورة حياتها","تكوين أبواغ","امتصاص للغذاء"], answer:0, slide:131},
+
+  // الفصل السادس: مدخل إلى الحيوانات
+  {id:601, chapter:"الفصل ٦: مدخل إلى الحيوانات", stage:0, q:"أي مما يلي يميز التناظر الشعاعي في الحيوانات؟", options:["يمكن تقسيم الجسم عبر أي مستوى يمر بالمحور المركزي","يقسم الجسم إلى نصفين متماثلين فقط","عدم انتظام شكل الجسم","وجود رأس وذيل واضحين"], answer:0, slide:154},
+  {id:602, chapter:"الفصل ٦: مدخل إلى الحيوانات", stage:0, q:"حيوانات عديمة التناظر ولا تمتلك أنسجة أو أعضاء حقيقية:", options:["الإسفنجيات","اللاسعات","الديدان المفلطحة","الرخويات"], answer:0, slide:160},
+  {id:603, chapter:"الفصل ٦: مدخل إلى الحيوانات", stage:0, q:"الخلايا التي تستخدمها اللاسعات لشل حركة الفريسة والدفاع عن نفسها:", options:["الخلايا اللاسعة","الخلايا المطوقة","الخلايا اللهبية","الخلايا الأميبية"], answer:0, slide:165},
+  {id:604, chapter:"الفصل ٦: مدخل إلى الحيوانات", stage:0, q:"كيس ذو طبقتين من الخلايا له فتحة واحدة في أحد طرفيه يتكون أثناء النمو الجنيني:", options:["الجاسترولا","البلاستيولا","الزيجوت","اليرقة"], answer:0, slide:151},
+  {id:605, chapter:"الفصل ٦: مدخل إلى الحيوانات", stage:0, q:"أي مما يلي يُعد من أمثلة اللاسعات؟", options:["قنديل البحر وشقائق النعمان","الإسفنج الزجاجي","دودة الأرض","البلاناريا"], answer:0, slide:167},
+
+  // الفصل السابع: الديدان والرخويات
+  {id:701, chapter:"الفصل ٧: الديدان والرخويات", stage:0, q:"تتم عملية الإخراج والمحافظة على الاتزان المائي في الديدان المفلطحة بواسطة:", options:["الخلايا اللهبية","النفريديا","أنابيب ملبيجي","الفجوة المنقبضة"], answer:0, slide:182},
+  {id:702, chapter:"الفصل ٧: الديدان والرخويات", stage:0, q:"يُصاب الإنسان بدودة البلهارسيا (الشيستوسوما) نتيجة:", options:["السباحة في مياه ملوثة باليرقات","أكل لحم البقر غير المطبوخ","لدغة البعوض","استنشاق الهواء الملوث"], answer:0, slide:185},
+  {id:703, chapter:"الفصل ٧: الديدان والرخويات", stage:0, q:"الغشاء الذي يحيط بالأعضاء الداخلية للرخويات ويفرز الصدفة يُسمى:", options:["العباءة","الطاحنة","القدم العضلية","السرج"], answer:0, slide:192},
+  {id:704, chapter:"الفصل ٧: الديدان والرخويات", stage:0, q:"عضو يشبه اللسان يضم صفوفًا من الأسنان تستخدمه الرخويات في الكشط والحفر:", options:["الطاحنة","العباءة","السيفون","الخياشيم"], answer:0, slide:193},
+  {id:705, chapter:"الفصل ٧: الديدان والرخويات", stage:0, q:"تتحرك دودة الأرض بمساعدة تراكيب صغيرة تشبه الأشواك على كل حلقة تُسمى:", options:["الأهلاب","الأقدام الأنبوبية","اللوامس","الأسواط"], answer:0, slide:199},
+
+  // الفصل الثامن: المفصليات
+  {id:801, chapter:"الفصل ٨: المفصليات", stage:0, q:"يتكون الهيكل الخارجي للمفصليات من مادة:", options:["الكايتين","كربونات الكالسيوم فقط","السيليكا","السليلوز"], answer:0, slide:215},
+  {id:802, chapter:"الفصل ٨: المفصليات", stage:0, q:"العملية التي يطرح فيها المفصلي هيكله الخارجي القديم ليتمكن من النمو:", options:["الانسلاخ","التحول الكامل","التجدد","التبرعم"], answer:0, slide:216},
+  {id:803, chapter:"الفصل ٨: المفصليات", stage:0, q:"تتخلص الحشرات والعناكب من الفضلات الخلوية وتحافظ على اتزان الماء بواسطة:", options:["أنابيب ملبيجي","النفريديا","الخلايا اللهبية","الكلى"], answer:0, slide:219},
+  {id:804, chapter:"الفصل ٨: المفصليات", stage:0, q:"أي مجموعات المفصليات التالية تمتلك زوجين من قرون الاستشعار؟", options:["القشريات","الحشرات","العنكبيات","ذوات الأرجل المئة"], answer:0, slide:223},
+  {id:805, chapter:"الفصل ٨: المفصليات", stage:0, q:"مراحل التحول الكامل في الحشرات بالترتيب الصحيح هي:", options:["بيضة ← يرقة ← عذراء ← حشرة كاملة","بيضة ← حورية ← حشرة كاملة","يرقة ← بيضة ← حشرة كاملة","عذراء ← يرقة ← بيضة"], answer:0, slide:231},
+
+  // بنك المراجعة المفتوح
+  {id:901, chapter:"مراجعة عامة", review:true, q:"سؤال مراجعة: أي المخلوقات التالية يتكون جدارها الخلوي من الببتيدوجلايكان؟", options:["البكتيريا الحقيقية","الفطريات","النباتات","الطلائعيات"], answer:0, slide:62},
+  {id:902, chapter:"مراجعة عامة", review:true, q:"سؤال مراجعة: ما نوع التناظر في جسم الإسفنج؟", options:["عديم التناظر","تناظر جانبي","تناظر شعاعي","تناظر كروي"], answer:0, slide:160},
+  {id:903, chapter:"مراجعة عامة", review:true, q:"سؤال مراجعة: أي الفطريات التالية يعيش معيشة تكافلية مع جذور النباتات؟", options:["الفطريات الجذرية","عفن الخبز","الخميرة","البنسيليوم"], answer:0, slide:135},
+  {id:904, chapter:"مراجعة عامة", review:true, q:"سؤال مراجعة: تتحرك الأميبا وتلتقط غذاءها بواسطة:", options:["الأقدام الكاذبة","الأهداب","الأسواط","الإنزلاق"], answer:0, slide:95}
+];
+
+/* =========================================================
+   إعدادات التطبيق والمنطق البرمجي
+   ========================================================= */
+const STORAGE_KEY = 'manal_mutairi_bio1_v1';
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if(text !== undefined) n.textContent = text; if(cls) n.className = cls; return n; };
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const shuffle = arr => { const a = [...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || { profile:{name:'',class:'',school:''}, stages:{} };
+const store = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+let chapters = [], reviewBank = [], currentChapter = 0, currentStage = null, currentIndex = 0, currentResult = null, pendingStart = null;
+
+function initData(){
+  const map = new Map();
+  reviewBank = [];
+  BANK.forEach(q => {
+    if(q.review){ reviewBank.push(q); return; }
+    if(!map.has(q.chapter)) map.set(q.chapter, []);
+    map.get(q.chapter).push(q);
+  });
+  chapters = Array.from(map.entries()).map(([name, qs], ci) => {
+    const stageMap = new Map();
+    qs.forEach(q => {
+      const si = q.stage || 0;
+      if(!stageMap.has(si)) stageMap.set(si, []);
+      stageMap.get(si).push(q);
+    });
+    const stages = Array.from(stageMap.entries()).sort((a,b)=>a[0]-b[0]).map(([_, sqs], index) => ({
+      id: `c${ci}_s${index}`, ci, index, qs: sqs
+    }));
+    return { name, qs, stages };
+  });
+}
+
+const record = s => db.stages[s.id] || {};
+const unlocked = s => s.isReview || s.index === 0 || !!record(chapters[s.ci].stages[s.index - 1]).passed;
+const allStagesPassed = () => chapters.length > 0 && chapters.every(c => c.stages.every(s => record(s).passed));
+
+function view(id){
+  ['homeView','stagesView','quizView','resultView'].forEach(v => $(v).hidden = v !== id);
+  if(id === 'homeView') renderHome();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggleHow(){ $('howSection').classList.toggle('open'); }
+
+function saveProfile(){
+  db.profile.name = $('studentInput').value.trim();
+  db.profile.class = $('classInput').value.trim();
+  db.profile.school = $('schoolInput').value.trim();
+  store();
+  $('profileDialog').close();
+  renderHome();
+  if(pendingStart){ const s = pendingStart; pendingStart = null; startStage(s, true); }
+}
+
+function resetProgress(){
+  if(confirm('هل أنتِ متأكدة من مسح جميع النتائج والبدء من جديد؟')){
+    db.stages = {};
+    store();
+    view('homeView');
+  }
+}
+
+function renderHome(){
+  $('completionCertificateBanner').hidden = !allStagesPassed();
+  $('welcomeName').textContent = db.profile.name ? 'أهلًا، ' + db.profile.name : 'فصول مقرر أحياء ١ (أول ثانوي)';
+  $('chapterCount').textContent = ar(chapters.length);
+  $('stageCount').textContent = ar(chapters.reduce((n,c)=>n+c.stages.length,0));
+  $('passedCount').textContent = ar(Object.values(db.stages).filter(s=>s.passed).length);
+  $('chapterCards').replaceChildren();
+
+  chapters.forEach((c,i)=>{
+    let card = el('article', undefined, 'chapter-card'),
+        top = el('div', undefined, 'chapter-top');
+    top.append(
+      el('span', ar(i+1), 'chapter-num'),
+      el('span', 'مكتمل: ' + ar(c.stages.filter(s=>record(s).passed).length) + ' / ' + ar(c.stages.length), 'small')
+    );
+    card.append(top, el('h3', c.name), el('p', ar(c.qs.length) + ' سؤالًا · عدد المراحل: ' + ar(c.stages.length)));
+    let progress = el('div', undefined, 'progress'), fill = el('div');
+    fill.style.width = (c.stages.filter(s=>record(s).passed).length / c.stages.length * 100) + '%';
+    progress.append(fill);
+    card.append(progress);
+
+    let b = el('button', undefined, 'btn chapter-play');
+    b.setAttribute('aria-label', 'ابدئي تحدّي ' + c.name);
+    b.title = 'ابدئي تحدّي ' + c.name;
+    const playCircle = el('span', undefined, 'play-circle');
+    playCircle.append(el('span', undefined, 'play-triangle'));
+    b.append(playCircle);
+    b.onclick = () => showStages(i);
+    card.append(b);
+    $('chapterCards').append(card);
+  });
+
+  document.querySelector('.review-box').hidden = reviewBank.length === 0;
+  $('reviewDescription').textContent = ar(reviewBank.length) + ' سؤالًا للمراجعة الشاملة، خارج التحدّي والدرجة.';
+}
+
+function showStages(ci){
+  currentChapter = ci;
+  $('chapterTitle').textContent = chapters[ci].name;
+  $('stageCards').replaceChildren();
+  chapters[ci].stages.forEach(s => {
+    let r = record(s), isOpen = unlocked(s), card = el('article', undefined, 'stage' + (r.passed ? ' pass' : ''));
+    card.append(
+      el('span', 'المرحلة ' + ar(s.index+1), 'stage-no'),
+      el('h3', 'المرحلة ' + ar(s.index+1)),
+      el('span', r.passed ? '✓ تم اجتيازها' : isOpen ? 'متاحة الآن' : '🔒 مغلقة', 'status' + (r.passed ? ' pass' : isOpen ? '' : ' lock')),
+      el('p', 'عدد الأسئلة: ' + ar(s.qs.length) + ' · المطلوب ' + ar(Math.ceil(s.qs.length*.8)) + ' إجابات صحيحة')
+    );
+    if(r.best !== undefined) card.append(el('p', 'أفضل نتيجة: ' + ar(r.best) + '٪'));
+    let b = el('button', !isOpen ? 'اجتازي المرحلة السابقة' : r.active ? 'واصلي محاولتكِ' : r.passed ? 'تدرّبي مجددًا' : 'ابدئي المرحلة ←', 'btn' + (isOpen ? ' primary' : ''));
+    b.disabled = !isOpen;
+    b.onclick = () => requestStart(s);
+    card.append(b);
+    if(r.last){
+      let last = el('button', 'عرض آخر نتيجة', 'btn');
+      last.onclick = () => showResult(s, r.last);
+      card.append(last);
+    }
+    if(r.passed){
+      let certificate = el('button', 'شهادة اجتياز المرحلة', 'btn pink');
+      certificate.onclick = () => openCertificate(s);
+      card.append(certificate);
+    }
+    $('stageCards').append(card);
+  });
+  view('stagesView');
+}
+
+function requestStart(s){
+  if(!db.profile.name){ pendingStart = s; openProfile(); return; }
+  startStage(s, true);
+}
+
+function openProfile(){
+  $('studentInput').value = db.profile.name || '';
+  $('classInput').value = db.profile.class || '';
+  $('schoolInput').value = db.profile.school || '';
+  $('profileDialog').showModal();
+}
+
+function distributeOptionOrders(qs){
+  const orders = {};
+  qs.forEach(q => {
+    const indices = q.options.map((_,j)=>j);
+    orders[q.id] = q.fixed ? indices : shuffle(indices);
+  });
+  return orders;
+}
+
+function startReview(){
+  const revStage = { id:'review_mode', isReview:true, ci:0, index:0, qs: reviewBank };
+  db.stages[revStage.id] = { active: { order: shuffle(reviewBank.map(q=>q.id)), choices:{}, optionOrder: distributeOptionOrders(reviewBank), optionLayoutVersion:1 } };
+  currentStage = revStage;
+  currentIndex = 0;
+  view('quizView');
+  renderQuestion();
+}
+
+function startStage(s, force=false){
+  if(!unlocked(s)) return;
+  currentStage = s;
+  let r = record(s);
+  if(!r.active || force){
+    r.active = { order: shuffle(s.qs.map(q=>q.id)), choices:{}, optionOrder: distributeOptionOrders(s.qs), optionLayoutVersion:1 };
+    db.stages[s.id] = r;
+    store();
+  }
+  currentIndex = 0;
+  view('quizView');
+  renderQuestion();
+}
+
+const correctIndices = q => Array.isArray(q.answer) ? q.answer : [q.answer];
+const isCorrect = (q, choice) => {
+  if(choice === undefined) return false;
+  const corr = correctIndices(q);
+  if(q.multi) return Array.isArray(choice) && choice.length === corr.length && corr.every(c => choice.includes(c));
+  return choice === corr[0];
+};
+const correctText = q => correctIndices(q).map(i => q.options[i]).join(' ، ');
+
+function renderQuestion(){
+  const s = currentStage, a = record(s).active, id = a.order[currentIndex], q = BANK.find(q=>q.id===id);
+  if(!a.checked) a.checked = {};
+  const graded = a.choices[id] !== undefined && (!q.multi || a.checked[id]);
+
+  $('quizLabel').textContent = s.isReview ? 'مراجعة عامة حرة (أحياء ١)' : chapters[s.ci].name;
+  $('quizStage').textContent = s.isReview ? 'تدريب حر' : 'المرحلة ' + ar(s.index+1);
+  $('questionNumber').textContent = 'السؤال ' + ar(currentIndex+1) + ' من ' + ar(a.order.length);
+  $('answeredCount').textContent = ar(Object.keys(a.choices).length) + ' إجابات';
+  $('quizProgress').style.width = ((currentIndex+1)/a.order.length*100) + '%';
+  $('questionText').textContent = q.q + (q.multi ? '\n(اختاري جميع الإجابات الصحيحة)' : '');
+  $('questionImage').hidden = !q.image;
+  if(q.image) $('questionImage').src = q.image;
+  $('quizNotice').hidden = true;
+  $('options').replaceChildren();
+
+  a.optionOrder[id].forEach((v,i) => {
+    const chosen = Array.isArray(a.choices[id]) ? a.choices[id].includes(v) : a.choices[id] === v;
+    let b = el('button', undefined, 'option' + (chosen ? ' chosen' : ''));
+    b.setAttribute('aria-pressed', chosen);
+    b.disabled = !!graded;
+    if(graded){
+      if(correctIndices(q).includes(v)) b.classList.add('correct');
+      else if(chosen) b.classList.add('wrong');
+    }
+    b.append(el('span', q.fixed ? ar(i+1) : ['أ','ب','ج','د'][i], 'letter'), el('span', q.options[v]));
+    b.onclick = () => {
+      if(q.multi){
+        let selected = a.choices[id] || [];
+        selected = selected.includes(v) ? selected.filter(x=>x!==v) : [...selected, v];
+        if(selected.length) a.choices[id] = selected; else delete a.choices[id];
+      } else {
+        a.choices[id] = v;
+      }
+      if(!s.isReview) store();
+      renderQuestion();
+    };
+    $('options').append(b);
+  });
+
+  $('quizFeedback').hidden = !graded;
+  const ok = graded && isCorrect(q, a.choices[id]);
+  $('quizFeedback').textContent = graded ? (ok ? '✓ إجابة صحيحة' : '× إجابة غير صحيحة. الإجابة الصحيحة: ' + correctText(q)) : '';
+  $('quizFeedback').classList.toggle('good', !!ok);
+  $('quizFeedback').classList.toggle('bad', !ok);
+
+  $('checkAnswer').hidden = !q.multi || graded;
+  $('checkAnswer').disabled = a.choices[id] === undefined;
+  $('checkAnswer').onclick = () => { a.checked[id] = true; if(!s.isReview) store(); renderQuestion(); };
+
+  $('previousQuestion').disabled = currentIndex === 0;
+  $('previousQuestion').onclick = () => { if(currentIndex > 0){ currentIndex--; renderQuestion(); } };
+
+  $('nextQuestion').textContent = currentIndex === a.order.length - 1 ? 'إنهاء المرحلة ✓' : 'التالي ←';
+  $('nextQuestion').onclick = () => {
+    if(currentIndex < a.order.length - 1){ currentIndex++; renderQuestion(); }
+    else finishStage();
+  };
+
+  $('sourceSlide').textContent = q.slide ? 'الصفحة ' + ar(q.slide) : '';
+  $('questionDots').replaceChildren();
+  a.order.forEach((qid,i) => {
+    const dotQ = BANK.find(item=>item.id===qid);
+    const isGradedDot = a.choices[qid] !== undefined && (!dotQ.multi || a.checked?.[qid]);
+    const dotClass = !isGradedDot ? '' : isCorrect(dotQ, a.choices[qid]) ? ' correct' : ' wrong';
+    let b = el('button', ar(i+1), 'dot' + dotClass + (i === currentIndex ? ' current' : ''));
+    b.onclick = () => { currentIndex = i; renderQuestion(); };
+    $('questionDots').append(b);
+  });
+}
+
+function exitQuiz(){
+  if(currentStage.isReview) view('homeView');
+  else showStages(currentStage.ci);
+}
+
+function finishStage(){
+  const s = currentStage, r = record(s), a = r.active;
+  const missing = a.order.findIndex(id => a.choices[id] === undefined);
+  if(missing >= 0){
+    currentIndex = missing; renderQuestion();
+    $('quizNotice').textContent = 'أجيبي عن جميع أسئلة المرحلة أولًا.';
+    $('quizNotice').hidden = false;
+    return;
+  }
+  const unchecked = s.qs.find(q => q.multi && a.choices[q.id] !== undefined && !a.checked?.[q.id]);
+  if(unchecked){
+    currentIndex = a.order.indexOf(unchecked.id); renderQuestion();
+    $('quizNotice').textContent = 'تحققي من إجابتكِ قبل إنهاء المرحلة.';
+    $('quizNotice').hidden = false;
+    return;
+  }
+  let correct = s.qs.filter(q => isCorrect(q, a.choices[q.id])).length,
+      pct = Math.round(correct / s.qs.length * 100),
+      result = { choices:{...a.choices}, order:[...a.order], correct, total:s.qs.length, pct, passed: correct/s.qs.length >= .8, date: new Date().toISOString() };
+
+  if(!s.isReview){
+    r.last = result;
+    r.best = Math.max(r.best || 0, pct);
+    r.passed = !!r.passed || result.passed;
+    delete r.active;
+    store();
+  }
+  showResult(s, result);
+}
+
+function addPill(id, text, cls=''){ $(id).append(el('span', text, 'pill ' + cls)); }
+
+function showResult(s, result){
+  currentStage = s; currentResult = result;
+  $('resultRing').style.setProperty('--pct', result.pct + '%');
+  $('percent').textContent = ar(result.pct) + '٪';
+  $('resultTitle').textContent = result.passed ? 'أحسنتِ يا بطلة!' : 'حاولي مجددًا، أنتِ قادرة!';
+  $('resultCertBtn').hidden = s.isReview || !result.passed;
+
+  const next = !s.isReview && chapters[s.ci].stages[s.index + 1];
+  $('resultMessage').textContent = s.isReview
+    ? 'أنهيتِ جولة المراجعة الحرة لمقرر أحياء ١ بنجاح.'
+    : result.passed
+      ? (next ? 'اجتزتِ المرحلة بنجاح، وأصبحت المرحلة التالية متاحة الآن.' : 'أتممتِ هذا الفصل بنجاح!')
+      : 'راجعي إجاباتكِ، ثم أعيدي المحاولة للوصول إلى ٨٠٪.';
+
+  $('scorePills').replaceChildren();
+  addPill('scorePills', '▤ عدد الأسئلة: ' + ar(result.total));
+  addPill('scorePills', '✓ ' + ar(result.correct) + ' صحيح', 'good');
+  addPill('scorePills', '× ' + ar(result.total - result.correct) + ' خاطئ', 'bad');
+
+  $('identityPills').replaceChildren();
+  [db.profile.name, 'المعلمة منال المطيري', db.profile.class, db.profile.school].filter(Boolean).forEach(t => addPill('identityPills', t));
+  view('resultView');
+}
+
+function openCertificate(s){
+  $('certStudent').textContent = db.profile.name || 'طالبتنا المتميزة';
+  $('certMeta').textContent = [db.profile.class, db.profile.school].filter(Boolean).join(' — ');
+  $('certDetail').textContent = s
+    ? `لاجتيازها (${chapters[s.ci].name} - المرحلة ${ar(s.index+1)}) من مقرر أحياء ١ بنسبة إتقان ${ar(record(s).best || 80)}٪.`
+    : 'لإتمامها جميع فصول ومراحل مقرر أحياء ١ (أول ثانوي) في مختبر المراجعة التفاعلي بنجاح وتفوق.';
+  $('certDialog').showModal();
+}
+
+initData();
+renderHome();
+</script>
+</body>
+</html>
